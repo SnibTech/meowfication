@@ -4,8 +4,9 @@ import math
 import sys
 from pathlib import Path
 
-from meowlib import S, blank_mask, cut, face, face_height, paint, put, save
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from meowlib import S, blank_mask, cut, face, face_height, paint, put, save
 
 WHITE = (255, 255, 255, 255)
 INK = (40, 40, 40, 255)

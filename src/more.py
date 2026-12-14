@@ -4,10 +4,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-from meowlib import S, blank_mask, face, face_height, lines, paint, put, save
 from PIL import Image, ImageDraw
 
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
+from meowlib import S, blank_mask, face, face_height, lines, paint, put, save
+
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "out-more"
+OUT.mkdir(parents=True, exist_ok=True)
 
 
 def vertigo():

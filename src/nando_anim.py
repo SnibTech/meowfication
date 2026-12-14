@@ -4,8 +4,9 @@ and wiggles his moustache at you."""
 import subprocess
 from pathlib import Path
 
-from nando import BLANK, DARK, EYE_Y, HAIR, LX, MID, RX, layer, moustache_mask, wide_eye
 from PIL import Image, ImageDraw
+
+from nando import BLANK, DARK, EYE_Y, HAIR, LX, MID, RX, layer, moustache_mask, wide_eye
 
 OUT = Path(__file__).parent / "out-nando-anim"
 YELLOW = (250, 190, 30, 255)

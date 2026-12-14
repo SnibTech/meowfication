@@ -1,11 +1,15 @@
-"""meow-rust: the meow cat as a Rust crab, orange with raised pincers and little legs."""
+"""meow-rust: an original orange crab-cat with raised pincers and little legs, for the Rust language."""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw
 
 import kalyan as k
 import nando as n
-import numpy as np
 from kalyan import DARK, O, P, grow, layer_p, on_head_canvas
 from nando import EYE_Y, LX, MID, RX
-from PIL import Image, ImageChops, ImageDraw
 
 ORANGE = (240, 82, 20, 255)
 ORANGE_DARK = (190, 52, 10, 255)
@@ -94,6 +98,6 @@ def rust():
 
 
 if __name__ == "__main__":
-    k.OUT = k.HERE / "out-rust"
-    k.OUT.mkdir(exist_ok=True)
+    k.OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-rust"
+    k.OUT.mkdir(parents=True, exist_ok=True)
     k.save(rust(), "a-drawn")

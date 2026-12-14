@@ -4,8 +4,9 @@ import math
 import sys
 from pathlib import Path
 
-from meowlib import S, blank_mask, face, face_height, lines, paint, put, save
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from meowlib import S, blank_mask, face, face_height, lines, paint, put, save
 
 OUT = Path(sys.argv[1])
 WHITE = (255, 255, 255, 255)
@@ -163,7 +164,7 @@ def code_glyph(d, cx, cy, size, fill):
 def software_engineer():
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     grey = (110, 116, 128, 255)
-    body = shoulders(img, grey)
+    shoulders(img, grey)
     # Hood behind the neck and drawstrings.
     hood = blank_mask()
     ImageDraw.Draw(hood).ellipse([300, 700, 724, 880], fill=255)
@@ -205,7 +206,7 @@ def software_engineer():
 def customer_service():
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     teal = (30, 150, 160, 255)
-    body = shoulders(img, teal)
+    shoulders(img, teal)
     collar = blank_mask()
     ImageDraw.Draw(collar).polygon([(430, 760), (594, 760), (512, 860)], fill=255)
     paint(img, collar, (20, 110, 120, 255))

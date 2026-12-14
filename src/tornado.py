@@ -5,8 +5,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from meowlib import FACE_SRC, S
 from PIL import Image, ImageDraw
+
+from meowlib import FACE_SRC, S
 
 OUT = Path(sys.argv[1])
 STEPS = 16
@@ -99,16 +100,18 @@ def frame(t):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for f in OUT.glob("f*.png"):
+    frames_dir = OUT / "meow-tornado-frames"
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    for f in frames_dir.glob("f*.png"):
         f.unlink()
     frames = [frame(i / STEPS) for i in range(STEPS)]
     frames[0].save(OUT / "meow-tornado-1024.png")
     frames[0].resize((128, 128), Image.LANCZOS).save(OUT / "meow-tornado.png")
     for i, fr in enumerate(frames):
-        fr.resize((128, 128), Image.LANCZOS).save(OUT / f"f{i:02d}.png")
+        fr.resize((128, 128), Image.LANCZOS).save(frames_dir / f"f{i:02d}.png")
     gif = OUT / "meow-tornado.gif"
     subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-framerate", "12", "-i", str(OUT / "f%02d.png"),
+        ["ffmpeg", "-y", "-loglevel", "error", "-framerate", "12", "-i", str(frames_dir / "f%02d.png"),
          "-filter_complex",
          "[0:v]split[a][b];[a]palettegen=reserve_transparent=1:stats_mode=full[p];[b][p]paletteuse=alpha_threshold=128:dither=none",
          "-loop", "0", str(gif)],

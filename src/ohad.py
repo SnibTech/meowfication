@@ -2,12 +2,14 @@
 
 import math
 import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import kalyan as k
 import nando as n
 from kalyan import DARK, O, P, gap_put, grow, layer_p, on_head_canvas, smooth
 from nando import BLANK, EYE_Y, LX, MID, RX
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 WHITE = (255, 255, 255, 255)
 LIP = (150, 58, 52, 255)
@@ -133,8 +135,10 @@ def daniel():
     return img
 
 
+PEOPLE = {"ohad": ohad, "daniel": daniel}
+
 if __name__ == "__main__":
-    for who in sys.argv[1:]:
-        k.OUT = k.HERE / f"out-{who}"
-        k.OUT.mkdir(exist_ok=True)
-        k.save(globals()[who](), "a-drawn")
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-ohad"
+    for who in sys.argv[2:] or PEOPLE:
+        k.OUT = out / who
+        k.save(PEOPLE[who](), "a-drawn")

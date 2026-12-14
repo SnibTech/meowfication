@@ -1,12 +1,15 @@
 """meow-snib: Snib, a grey long-haired tabby with a white blaze, white muzzle, ear tufts and a blue tag."""
 
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import kalyan as k
 import nando as n
-import numpy as np
 from kalyan import grow, layer_p, smooth
-from nando import BLANK, DARK, EYE_Y, LX, MID, RX
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from nando import DARK, EYE_Y, LX, MID, RX
 
 S = 1024
 WHITE = (250, 250, 248, 255)
@@ -250,8 +253,8 @@ def c_photo():
 
 
 if __name__ == "__main__":
-    k.OUT = k.HERE / "out-snib"
-    k.OUT.mkdir(exist_ok=True)
+    k.OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-snib"
+    k.OUT.mkdir(parents=True, exist_ok=True)
     k.save(a_grumpy(), "a-grumpy")
     k.save(b_sleepy(), "b-sleepy")
     k.save(c_photo(), "c-photo")

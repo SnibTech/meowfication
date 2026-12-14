@@ -5,11 +5,25 @@ import subprocess
 import sys
 from pathlib import Path
 
-from meowlib import blank_mask, paint, put
 from PIL import Image, ImageDraw
+
+from meowlib import S, blank_mask, paint, put
 from scenes import (
-    GREEN, INK, RED, WHITE, Face, canvas, centre_face, check, confetti, cross, disc,
-    fit, flame, left_face, rot, stamp,
+    GREEN,
+    INK,
+    RED,
+    WHITE,
+    Face,
+    canvas,
+    centre_face,
+    check,
+    confetti,
+    cross,
+    disc,
+    flame,
+    left_face,
+    rot,
+    stamp,
 )
 from timing import clock, sweat
 
@@ -135,7 +149,7 @@ def birthday(t):
     put(img, rot(fl, 8 * math.sin(TAU * 2 * t), (875, 680)), (250, 150, 40, 255), 6)
     pts = []
     for i, (x, y) in enumerate(((80, 140), (160, 300), (920, 200), (980, 420), (60, 520), (260, 60))):
-        yy = (y + 1040 * t + i * 0) % 1040 - 40
+        yy = (y + 1040 * t) % 1040 - 40
         pts.append((x + 20 * math.sin(TAU * (t + i / 6)), yy))
     confetti(ImageDraw.Draw(img), pts)
     return img
@@ -166,10 +180,30 @@ ITEMS = {
 }
 
 
+def fit_all(frames, margin=14):
+    """Shrink every frame by the same amount when any of them touches the edge."""
+    box = None
+    for f in frames:
+        b = f.getchannel("A").getbbox()
+        if b:
+            box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+    if box is None or (box[0] >= margin and box[1] >= margin and box[2] <= S - margin and box[3] <= S - margin):
+        return frames
+    w, h = box[2] - box[0], box[3] - box[1]
+    sc = min(1, (S - 2 * margin) / max(w, h))
+    out = []
+    for f in frames:
+        art = f.crop(box).resize((round(w * sc), round(h * sc)), Image.LANCZOS)
+        c = canvas()
+        c.alpha_composite(art, ((S - art.width) // 2, S - margin - art.height))
+        out.append(c)
+    return out
+
+
 def gif(name, frames, fps):
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
-    small = [fit(f).resize((128, 128), Image.LANCZOS) for f in frames]
+    small = [f.resize((128, 128), Image.LANCZOS) for f in fit_all(frames)]
     runs = []
     for im in small:
         if runs and runs[-1][0].tobytes() == im.tobytes():

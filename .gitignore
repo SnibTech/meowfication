@@ -3,8 +3,10 @@ assets/*.png
 # Source photos for the people meows stay on the machine that drew them.
 src/*-src.png
 src/snib-src/
-src/chip-src/
-# Render output.
+# Render output: every script writes to the folder you pass, defaulting to src/out-<name>.
 out-*/
+*-frames/
+*_frames/
 __pycache__/
+.pytest_cache/
 .DS_Store

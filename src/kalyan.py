@@ -1,16 +1,16 @@
 """meow-kalyan: the meow blob with Kalyan's middle-parted curtain hair, riding a bike."""
 
+from functools import cache
 from pathlib import Path
 
-import nando as n
 import numpy as np
-from nando import BLANK, EYE_Y, LX, MID, RX, layer
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+import nando as n
+from nando import BLANK, EYE_Y, LX, MID, RX, layer
 
 HERE = Path(__file__).parent
 OUT = HERE / "out-kalyan"
-OUT.mkdir(exist_ok=True)
-PHOTO = Image.open(HERE / "kalyan-src.png").convert("RGB")
 S = 1024
 P = 1300  # head canvas, wider than S so the hair has room past the blob
 O = (P - S) // 2
@@ -20,6 +20,12 @@ SHINE = (88, 62, 46, 255)
 FRAME = (38, 128, 196, 255)
 TYRE = (95, 96, 106, 255)
 YELLOW = (250, 190, 30, 255)
+
+
+@cache
+def photo():
+    """Kalyan's source photo; it stays out of git."""
+    return Image.open(HERE / "kalyan-src.png").convert("RGB")
 
 
 def grow(m, r):
@@ -144,7 +150,7 @@ def smirk(img):
 
 
 def keyed(box, scale, feather):
-    crop = PHOTO.crop(box)
+    crop = photo().crop(box)
     crop = crop.resize(
         (round(crop.width * scale), round(crop.height * scale)), Image.LANCZOS
     )
@@ -243,6 +249,7 @@ def save(img, name):
     c = Image.new("RGBA", (side, side), (0, 0, 0, 0))
     c.alpha_composite(img.crop(bb), ((side - w) // 2, (side - h) // 2))
     c = c.resize((S, S), Image.LANCZOS)
+    OUT.mkdir(parents=True, exist_ok=True)
     c.save(OUT / f"{name}-1024.png")
     c.resize((128, 128), Image.LANCZOS).save(OUT / f"{name}.png", optimize=True)
     print(name, bb, (OUT / f"{name}.png").stat().st_size)

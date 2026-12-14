@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from PIL import Image, ImageChops, ImageDraw
+
 from meowlib import (
     FACE_SRC,
     S,
@@ -16,9 +18,9 @@ from meowlib import (
     put,
     save,
 )
-from PIL import Image, ImageChops, ImageDraw
 
 OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
 INK = (40, 40, 40, 255)
 WHITE = (255, 255, 255, 255)
 GRASS = (76, 175, 80, 255)

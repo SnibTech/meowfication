@@ -1,6 +1,6 @@
 """meow-bob: Bob's robot head (the InFrame Slack bot), with cat ears instead of the antenna."""
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 S = 1024
 NAVY = (47, 60, 77, 255)

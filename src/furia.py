@@ -3,10 +3,12 @@
 import sys
 from pathlib import Path
 
-from meowlib import FACE_SRC, S, blank_mask, paint, save
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+from meowlib import FACE_SRC, S, blank_mask, paint, save
+
 OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
 
 fw = 820
 fh = round(FACE_SRC.height * fw / FACE_SRC.width)

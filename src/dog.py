@@ -1,11 +1,15 @@
 """meow-dog: the meow blob as a pup, with floppy ears, an eye patch, a dog nose and its tongue out."""
 
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageDraw
+
 import kalyan as k
 import nando as n
 import ohad
 from kalyan import DARK, O, P, gap_put, grow, layer_p, on_head_canvas, smooth
 from nando import EYE_Y, LX, MID, RX
-from PIL import Image, ImageChops, ImageDraw
 
 EAR = (150, 92, 48, 255)
 PATCH = (196, 128, 62, 255)
@@ -77,6 +81,6 @@ def dog():
 
 
 if __name__ == "__main__":
-    k.OUT = k.HERE / "out-dog"
-    k.OUT.mkdir(exist_ok=True)
+    k.OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-dog"
+    k.OUT.mkdir(parents=True, exist_ok=True)
     k.save(dog(), "a-drawn")

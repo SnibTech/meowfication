@@ -1,12 +1,16 @@
 """meow-chip: Chip the site supervisor, a fawn Frenchie meow in an InFrame hard hat, paws on the frame."""
 
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw
+
 import kalyan as k
 import nando as n
-import numpy as np
 import ohad
 from kalyan import O, P, gap_put, grow, layer_p, on_head_canvas, smooth
 from nando import EYE_Y, LX, MID, RX
-from PIL import Image, ImageChops, ImageDraw
 
 FAWN = (236, 204, 150, 255)
 FAWN_DARK = (196, 150, 98, 255)
@@ -173,6 +177,6 @@ def chip():
 
 
 if __name__ == "__main__":
-    k.OUT = k.HERE / "out-chip"
-    k.OUT.mkdir(exist_ok=True)
+    k.OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-chip"
+    k.OUT.mkdir(parents=True, exist_ok=True)
     k.save(chip(), "a-drawn")

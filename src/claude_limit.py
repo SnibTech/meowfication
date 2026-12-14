@@ -1,9 +1,13 @@
 """meow-claude-limit: the meow cat at its Claude weekly limit: droopy eyes, a sweat drop and a usage bar maxed out."""
 
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageDraw
+
 import kalyan as k
 from kalyan import grow, layer_p
 from nando import BLANK, DARK, EYE_Y, LX, MID, RX
-from PIL import Image, ImageChops, ImageDraw
 
 S = 1024
 SWEAT = (120, 190, 240, 255)
@@ -112,6 +116,6 @@ def save_gif(name):
 
 
 if __name__ == "__main__":
-    k.OUT = k.HERE / "out-claude-limit"
-    k.OUT.mkdir(exist_ok=True)
+    k.OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-claude-limit"
+    k.OUT.mkdir(parents=True, exist_ok=True)
     save_gif("b-spin")

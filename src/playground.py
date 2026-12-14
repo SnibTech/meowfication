@@ -3,8 +3,9 @@
 import sys
 from pathlib import Path
 
-from meowlib import blank_mask, paint, put, save
 from PIL import ImageDraw
+
+from meowlib import blank_mask, paint, put, save
 from scenes import INK, WHITE, Face, canvas, fit, sharp, text_mask
 
 SAND = (238, 205, 140, 255)

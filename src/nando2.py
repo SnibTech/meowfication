@@ -1,22 +1,26 @@
 """meow-nando, round 2: fixes and new takes on the merge."""
 
-import nando as n
+import sys
+from pathlib import Path
+
 import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+import nando as n
 from nando import (
     BLANK,
     EYE_Y,
     HAIR,
     LX,
     MID,
-    PHOTO,
     RX,
     S,
     layer,
     moustache_mask,
+    photo,
     save,
     wide_eye,
 )
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 NO_WHISKERS = n.blank_blob(whiskers=False)
 
@@ -29,7 +33,7 @@ def gap_put(img, mask, colour, gap=18):
 
 def keyed(box, scale, alpha_fn, feather):
     """A photo crop whose alpha comes from its own pixels, faded out at the edges."""
-    crop = PHOTO.crop(box).convert("RGB")
+    crop = photo().crop(box).convert("RGB")
     crop = crop.resize(
         (round(crop.width * scale), round(crop.height * scale)), Image.LANCZOS
     )
@@ -112,7 +116,7 @@ def photo_features():
 def tinted():
     """D: the whole photo recoloured into meow yellow inside the blob."""
     shape = np.asarray(BLANK.getchannel("A")).astype(float)
-    ph = PHOTO.convert("RGB").resize((1100, 1100), Image.LANCZOS)
+    ph = photo().convert("RGB").resize((1100, 1100), Image.LANCZOS)
     base = Image.new("RGB", (S, S), (0, 0, 0))
     base.paste(ph, ((S - 1100) // 2, 120))
     lum = np.asarray(base.convert("L")).astype(float)
@@ -158,6 +162,8 @@ def blob_with_real_eyes():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        n.OUT = Path(sys.argv[1])
     for fn, name in (
         (drawn, "a-drawn"),
         (stache_for_whiskers, "b-stache"),

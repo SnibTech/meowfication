@@ -2,18 +2,20 @@
 
 import math
 import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw
 
 import kalyan as k
 import nando as n
-import numpy as np
 import ohad
-from kalyan import DARK, grow, on_head_canvas, smooth, layer_p
-from PIL import Image, ImageChops, ImageDraw
+from kalyan import DARK, grow, layer_p, on_head_canvas, smooth
 from tech import (
-    WHITE,
     EY,
     EYES,
     MX,
+    WHITE,
     L,
     Q,
     R,
@@ -239,7 +241,7 @@ ALL = {
 }
 
 if __name__ == "__main__":
-    k.OUT = k.HERE / "out-more"
-    k.OUT.mkdir(exist_ok=True)
-    for name in sys.argv[1:] or ALL:
+    k.OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-more"
+    k.OUT.mkdir(parents=True, exist_ok=True)
+    for name in sys.argv[2:] or ALL:
         k.save(ALL[name](), name)

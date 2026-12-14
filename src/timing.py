@@ -4,8 +4,9 @@ import math
 import sys
 from pathlib import Path
 
-from meowlib import blank_mask, put, save
 from PIL import Image, ImageDraw
+
+from meowlib import blank_mask, put, save
 from scenes import (
     GREEN,
     GREY,

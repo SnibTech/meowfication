@@ -3,8 +3,9 @@
 import sys
 from pathlib import Path
 
-from meowlib import S, blank_mask, face_height, paint, save
 from PIL import Image, ImageDraw
+
+from meowlib import S, blank_mask, face_height, paint, save
 from scenes import LINE, WHITE, Face, canvas, check, fit, left_face, outlined, rot
 
 NAVY = (34, 47, 62, 255)
@@ -50,7 +51,7 @@ def lens():
     pad = 40
     app_square(img, NAVY, pad)
     s = (S - 2 * pad) / 32
-    p = lambda x, y: (pad + x * s, pad + y * s)  # noqa: E731
+    p = lambda x, y: (pad + x * s, pad + y * s)
     m = blank_mask()
     d = ImageDraw.Draw(m)
     w = round(2.2 * s)

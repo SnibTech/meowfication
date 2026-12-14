@@ -9,8 +9,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 SRC = Path(__file__).resolve().parent.parent / "assets/meow-meow.png"
 OUT = Path(sys.argv[1])
-FRAMES = OUT.parent / "frames"
-FRAMES.mkdir(exist_ok=True)
+FRAMES = OUT.with_name(OUT.stem + "-frames")
+FRAMES.mkdir(parents=True, exist_ok=True)
 
 S = 1024
 YELLOW = (250, 193, 27, 255)

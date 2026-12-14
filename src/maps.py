@@ -4,10 +4,12 @@ import math
 import sys
 from pathlib import Path
 
-from meowlib import S, blank_mask, face, face_height, lines, paint, put, save
 from PIL import Image, ImageDraw, ImageFont
 
+from meowlib import S, blank_mask, face, face_height, lines, paint, put, save
+
 OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
 FONT = "/System/Library/Fonts/Supplemental/Arial Black.ttf"
 SAND = (222, 188, 128, 255)
 SAND_LINE = (186, 147, 92, 255)

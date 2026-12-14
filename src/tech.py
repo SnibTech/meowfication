@@ -1,17 +1,19 @@
-"""Tech-stack meows: go, typescript, python, postgres, php, redis, aws, ai.
+"""Tech-stack meows: nix, typescript, python, postgres, php, redis, aws, ai.
 
 Each is the meow blob in the tech's colour with one motif; no project logos are copied.
 """
 
 import math
 import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 import kalyan as k
 import nando as n
-import numpy as np
 from kalyan import DARK, O, P, grow, layer_p, on_head_canvas, smooth
 from nando import EYE_Y, LX, MID, RX
-from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 WHITE = (255, 255, 255, 255)
 Z = 160
@@ -90,35 +92,6 @@ def sparkle(d, cx, cy, r, fill):
     d.polygon(pts, fill=fill)
 
 
-def go():
-    img = head((0, 70, 100), (0, 140, 180), (0, 173, 216), (130, 220, 240))
-    d = ImageDraw.Draw(img)
-    # Big round goofy eyes looking aside, a snout and two buck teeth.
-    for cx in EYES:
-        d.ellipse(
-            [cx - 95, EY - 95, cx + 95, EY + 95], fill=WHITE, outline=DARK, width=12
-        )
-        d.ellipse([cx + 5, EY - 40, cx + 75, EY + 30], fill=DARK)
-        d.ellipse([cx + 40, EY - 28, cx + 58, EY - 10], fill=WHITE)
-    d.ellipse([MX - 110, EY + 70, MX + 110, EY + 190], fill=(236, 214, 178, 255))
-    d.ellipse([MX - 45, EY + 75, MX + 45, EY + 125], fill=DARK)
-    d.rounded_rectangle(
-        [MX - 42, EY + 180, MX - 4, EY + 250],
-        8,
-        fill=WHITE,
-        outline=(150, 150, 150, 255),
-        width=5,
-    )
-    d.rounded_rectangle(
-        [MX + 4, EY + 180, MX + 42, EY + 250],
-        8,
-        fill=WHITE,
-        outline=(150, 150, 150, 255),
-        width=5,
-    )
-    return img
-
-
 def typescript():
     img = head((10, 50, 100), (30, 90, 160), (49, 120, 198), (140, 185, 235))
     dot_eyes(img)
@@ -154,7 +127,6 @@ def python():
 
 
 def postgres():
-    blue = (51, 103, 145, 255)
     img = head((15, 40, 65), (35, 80, 120), (51, 103, 145), (130, 170, 205))
     # Elephant ears behind the head and a trunk curling down.
     ears = mask()
@@ -291,7 +263,6 @@ def nix():
 
 ALL = {
     "nix": nix,
-    "go": go,
     "typescript": typescript,
     "python": python,
     "postgres": postgres,
@@ -302,7 +273,7 @@ ALL = {
 }
 
 if __name__ == "__main__":
-    k.OUT = k.HERE / "out-tech"
-    k.OUT.mkdir(exist_ok=True)
-    for name in sys.argv[1:] or ALL:
+    k.OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-tech"
+    k.OUT.mkdir(parents=True, exist_ok=True)
+    for name in sys.argv[2:] or ALL:
         k.save(ALL[name](), name)

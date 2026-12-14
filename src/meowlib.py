@@ -8,6 +8,9 @@ S = 1024
 SRC = Path(__file__).resolve().parent.parent / "assets/meow-meow.png"
 GAP = 20
 FACE_SRC = Image.open(SRC).convert("RGBA")
+# Landmarks across the scripts are measured on the 876 px wide face that emoji.gg serves.
+if FACE_SRC.width != 876:
+    FACE_SRC = FACE_SRC.resize((876, round(FACE_SRC.height * 876 / FACE_SRC.width)), Image.LANCZOS)
 # The source carries near-invisible pixels across its whole box; they tint solid backgrounds.
 FACE_SRC.putalpha(FACE_SRC.getchannel("A").point(lambda v: 0 if v < 24 else v))
 
@@ -62,5 +65,6 @@ def face_height(fw: int) -> int:
 
 
 def save(img: Image.Image, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
     img.resize((128, 128), Image.LANCZOS).save(out, optimize=True)
     print(out.name, img.getchannel("A").getbbox(), out.stat().st_size, "bytes")

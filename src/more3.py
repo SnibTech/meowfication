@@ -1,10 +1,11 @@
 """Draw meow-defuse-explosion (animated) and meow-awp (still)."""
 
 import math
-import random
 import subprocess
 import sys
 from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter
 
 from meowlib import (
     FACE_SRC,
@@ -18,9 +19,9 @@ from meowlib import (
     save,
 )
 from more import defuse_frame
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
 SMOKE = (150, 150, 156, 255)
 
 

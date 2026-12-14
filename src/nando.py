@@ -1,6 +1,7 @@
 """meow-nando alternatives: the meow blob merged with Nando's face (wide eyes, big moustache)."""
 
 import sys
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -8,13 +9,11 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import gaussian_filter
 
 HERE = Path(__file__).parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out-nando"
-OUT.mkdir(exist_ok=True)
+OUT = HERE / "out-nando"
 S = 1024
 SRC = Image.open(Path(__file__).resolve().parent.parent / "assets/meow-meow.png").convert(
     "RGBA"
 )
-PHOTO = Image.open(HERE / "nando-src.png").convert("RGBA")
 DARK = (52, 50, 45, 255)
 HAIR = (58, 40, 30, 255)
 
@@ -152,7 +151,7 @@ def meow_eyes(img):
 
 def photo_feature(box, scale, feather, key_dark=None):
     """Crop part of the photo, scale it, give it a soft elliptical (or dark-keyed) alpha."""
-    crop = PHOTO.crop(box).resize(
+    crop = photo().crop(box).resize(
         (round((box[2] - box[0]) * scale), round((box[3] - box[1]) * scale)),
         Image.LANCZOS,
     )
@@ -175,7 +174,14 @@ def photo_feature(box, scale, feather, key_dark=None):
     return crop
 
 
+@cache
+def photo():
+    """Nando's source photo; it stays out of git."""
+    return Image.open(HERE / "nando-src.png").convert("RGBA")
+
+
 def save(img, name):
+    OUT.mkdir(parents=True, exist_ok=True)
     img.resize((128, 128), Image.LANCZOS).save(OUT / f"{name}.png", optimize=True)
     img.save(OUT / f"{name}-1024.png")
     print(name, (OUT / f"{name}.png").stat().st_size)
@@ -254,7 +260,7 @@ def gradient_map(lum, stops):
 def tinted():
     """D: the photo itself, recoloured into meow yellow and cut to the blob shape."""
     shape = np.asarray(BLANK.getchannel("A")).astype(float)
-    ph = PHOTO.convert("RGB").resize((900, 900), Image.LANCZOS)
+    ph = photo().convert("RGB").resize((900, 900), Image.LANCZOS)
     base = Image.new("RGB", (S, S), (0, 0, 0))
     base.paste(ph, ((S - 900) // 2, 170))
     lum = np.asarray(base.convert("L")).astype(float)
@@ -287,12 +293,12 @@ def eared_photo():
     """E: the real photo in the blob's silhouette, with yellow cat ears and whiskers."""
     shape = BLANK.getchannel("A")
     head = Image.new("L", (S, S), 0)
-    hx0, hy0 = to_canvas(0, 70)
+    _, hy0 = to_canvas(0, 70)
     ImageDraw.Draw(head).ellipse(
         [FX + 20, hy0, FX + FW - 20, FY + round(SRC.height * K) + 260], fill=255
     )
     head = Image.fromarray(np.minimum(np.asarray(head), np.asarray(shape)))
-    ph = PHOTO.resize((980, 980), Image.LANCZOS)
+    ph = photo().resize((980, 980), Image.LANCZOS)
     face = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     face.alpha_composite(ph, ((S - 980) // 2, round(hy0) - 40))
     face.putalpha(
@@ -321,6 +327,8 @@ def eared_photo():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        OUT = Path(sys.argv[1])
     for fn, name in (
         (drawn, "a-drawn"),
         (stache_only, "b-stache"),

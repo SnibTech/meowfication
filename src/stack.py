@@ -2,10 +2,12 @@
 
 import math
 import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
 
 import kalyan as k
 from kalyan import grow
-from PIL import Image, ImageDraw
 from tech import EY, MX, WHITE, Q, R, dot_eyes, head, mask, put, smile
 
 
@@ -275,7 +277,7 @@ ALL = {
 }
 
 if __name__ == "__main__":
-    k.OUT = k.HERE / "out-stack"
-    k.OUT.mkdir(exist_ok=True)
-    for name in sys.argv[1:] or ALL:
+    k.OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else k.HERE / "out-stack"
+    k.OUT.mkdir(parents=True, exist_ok=True)
+    for name in sys.argv[2:] or ALL:
         k.save(ALL[name](), name)

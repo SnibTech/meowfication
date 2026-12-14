@@ -4,11 +4,12 @@ and the road rolling by. One loop is one half-turn of the cranks."""
 import math
 import subprocess
 
+from PIL import Image, ImageChops, ImageDraw
+
 import kalyan as k
 import nando as n
 from kalyan import DARK, FRAME, TYRE, YELLOW, O, P, face_drawn, grow, layer_p, with_hair
 from nando import MID
-from PIL import Image, ImageChops, ImageDraw
 
 W, H = 1024, 1100
 STEPS = 12
