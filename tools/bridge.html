@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><body>loading<script>
+(async()=>{const list=await (await fetch('list.json')).json();const parts=[];
+for(const it of list){const b=new Uint8Array(await (await fetch(it.file)).arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));parts.push(it.name+'|'+it.file+'|'+btoa(s));}
+location.hash='meow:0:'+parts.join('~');document.body.textContent='ready '+parts.length;})();
+</script>

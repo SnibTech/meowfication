@@ -1,0 +1,10 @@
+# The base meow face comes from the community meow pack on emoji.gg; download it yourself (see README).
+assets/*.png
+# Source photos for the people meows stay on the machine that drew them.
+src/*-src.png
+src/snib-src/
+src/chip-src/
+# Render output.
+out-*/
+__pycache__/
+.DS_Store
