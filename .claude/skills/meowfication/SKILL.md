@@ -1,11 +1,13 @@
 ---
 name: meowfication
-description: Draw custom meow emoji for Slack (static PNG or animated GIF) with the scripts in this repo, preview them on light and dark Slack, and help upload them to a workspace. Use when someone asks for a new :meow-something: emoji, an animated version of one, or a batch of themed meows.
+description: Draw meow emoji (static PNG or animated GIF) with the scripts in the meowfication repo, preview them on light and dark backgrounds, and optionally help upload them to Slack. Use when someone asks for a new :meow-something: emoji or meow sticker, an animated version of one, or a batch of themed meows.
 ---
 
 # meowfication
 
 Every emoji here is the classic meow blob face plus a scene drawn in code. Keep that style: flat colours, no outlines on the face, and small transparent gaps between shapes. Setup, script arguments and file layout are in `README.md`: read it first.
+
+The scripts live in the meowfication repo. If the current folder isn't that repo, find it from this file's real path (`realpath` on the skill folder, then go up two levels from `.claude/skills`) and work there. Put new output in a folder the person names, or in `src/out-<name>/`.
 
 ## Before drawing
 
@@ -47,9 +49,9 @@ Run `uv run -q --with pillow python ../tools/preview.py <out-dir> <names...>`. L
 
 When the person asks for options, put them side by side on one sheet, label them A/B/C, and upload nothing until they pick.
 
-## Uploading
+## Uploading (optional)
 
-Upload only after the person says yes to these exact files and names. The upload is done in the person's own signed-in Slack session:
+Many people only want the files. Offer the upload only when they mention Slack, and upload only after the person says yes to these exact files and names. The upload is done in the person's own signed-in Slack session:
 
 - **One or two emoji:** the person uses **Add Emoji** on the custom emoji page.
 - **A batch:** the person pastes `tools/upload.js` into the browser console on that page, clicks the **Upload meow emoji** button and picks the files. File names become emoji names. The script skips taken names and files over 128 KB, and never deletes anything.
