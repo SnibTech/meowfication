@@ -12,8 +12,8 @@ The repo also has a Claude Code skill, `.claude/skills/meowfication/`, that teac
 
 | Folder | What it holds |
 |---|---|
-| `emojis/` | The finished emoji, grouped by theme. Each file is 128 × 128 and named as it is in Slack. The three people folders, `kalyan`, `nando` and `snib`, also keep the options that weren't picked (`a-drawn`, `b-…`). |
-| `src/` | The drawing scripts, one per theme. `meowlib.py` places the face and cuts the gaps. `scenes.py` has the shared helpers and the classic scenes. |
+| `emojis/` | The finished emoji, grouped by theme. Each file is 128 × 128 and named as it is in Slack. The `nando` and `snib` folders also keep the drawn options that weren't picked (`a-drawn`, `b-…`). |
+| `src/` | The drawing scripts, one per theme. `meowlib.py` places the face and cuts the gaps. `scenes.py` has the shared helpers and the classic scenes. `blob.py` has the helpers for recoloured blobs. |
 | `tools/` | `preview.py` shows emoji the way Slack does. `upload.js` uploads a batch from Slack's custom emoji page. |
 | `tests/` | Checks that every committed emoji fits Slack's limits. |
 | `.claude/skills/meowfication/` | The skill: the rules and the workflow. |
@@ -31,8 +31,7 @@ The `emojis/` themes:
 | `team` | standup, coffee-break, ooo, wfh, birthday, friday |
 | `roles` | ceo, cto, chief-of-staff, sales, customer-service, software-engineer |
 | `tech`, `stack` | languages, tools and AI companies |
-| `inframe` | lens, portal, proposal |
-| `people`, `kalyan`, `nando`, `snib` | meows of the team and of Snib |
+| `nando`, `snib` | Nando and Snib |
 | `animated` | GIF versions of static meows |
 | `scenes` | everything else |
 
@@ -51,7 +50,7 @@ Then:
 
 The scripts measure the face at 876 px wide, which is the size emoji.gg serves. A download of another size is scaled to that width.
 
-The people meows (`kalyan.py`, `nando.py`, `nando2.py`, `kal_anim.py`, `snib.py`) also read source photos kept out of git: `src/kalyan-src.png`, `src/nando-src.png` and `src/snib-src/`. Without them those scripts stop with a missing-file error. Everything else runs without them.
+`nando.py`, `nando2.py` and `snib.py` also read source photos kept out of git: `src/nando-src.png` and `src/snib-src/`. Without them those scripts stop with a missing-file error. Everything else runs without them.
 
 ## Draw
 
@@ -68,13 +67,12 @@ Most scripts follow the second form: `<script> <out-dir> [names]`, and with no n
 | Script | How to call it |
 |---|---|
 | `scenes.py` | `<out-dir> <group> [names]`. The group is `insurance`, `eng`, `built` or `team`. |
-| `ohad.py` | `<out-dir> [ohad] [daniel]` |
 | `curitiba.py`, `dust2.py`, `rio.py` | `<out-file.png>` |
 | `make.py` (meow-67) | `<out-file.gif>`. The frames go next to it, in `<name>-frames/`. |
 
 Most scripts write two files per emoji: `<name>.png` at 128 px for Slack, and `<name>-1024.png` for checking. GIF scripts write `<name>.gif`.
 
-These scripts make GIFs: `anim_batch.py`, `tornado.py`, `kal_anim.py`, `nando_anim.py`, `make.py`, `more.py`, `more2.py`, `more3.py` and `claude_limit.py`.
+These scripts make GIFs: `anim_batch.py`, `tornado.py`, `nando_anim.py`, `make.py`, `more.py`, `more2.py`, `more3.py` and `claude_limit.py`.
 
 ## Check
 

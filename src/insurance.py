@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-import kalyan as k
-from kalyan import DARK, grow, layer_p
+import blob as k
+from blob import DARK, grow, layer_p
 from tech import EY, EYES, MX, L, Q, R, Z, mask, put
 
 WHITE = (255, 255, 255, 255)

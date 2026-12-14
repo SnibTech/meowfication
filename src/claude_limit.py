@@ -5,8 +5,8 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
 
-import kalyan as k
-from kalyan import grow, layer_p
+import blob as k
+from blob import grow, layer_p
 from nando import BLANK, DARK, EYE_Y, LX, MID, RX
 
 S = 1024

@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-import kalyan as k
+import blob as k
 import nando as n
-from kalyan import grow, layer_p, smooth
+from blob import grow, layer_p, smooth
 from nando import DARK, EYE_Y, LX, MID, RX
 
 S = 1024

@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw
 
-import kalyan as k
+import blob as k
 import nando as n
-from kalyan import DARK, O, P, grow, layer_p, on_head_canvas
+from blob import DARK, O, P, grow, layer_p, on_head_canvas
 from nando import EYE_Y, LX, MID, RX
 
 ORANGE = (240, 82, 20, 255)

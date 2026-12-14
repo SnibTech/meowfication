@@ -6,8 +6,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-import kalyan as k
-from kalyan import grow
+import blob as k
+from blob import grow
 from tech import EY, MX, WHITE, Q, R, dot_eyes, head, mask, put, smile
 
 

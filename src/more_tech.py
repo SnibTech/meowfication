@@ -7,10 +7,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw
 
-import kalyan as k
+import blob as k
 import nando as n
-import ohad
-from kalyan import DARK, grow, layer_p, on_head_canvas, smooth
+from blob import DARK, grow, layer_p, on_head_canvas, smooth
 from tech import (
     EY,
     EYES,
@@ -30,7 +29,7 @@ from tech import (
 )
 
 SLATE = (20, 20, 19, 255)
-HY = ohad.HY0 + Z  # top of the round head, ears excluded
+HY = k.HY0 + Z  # top of the round head, ears excluded
 
 
 def classic(ears=True):
@@ -38,7 +37,7 @@ def classic(ears=True):
     img = on_head_canvas(n.blank_blob(whiskers=True))
     if not ears:
         a = img.getchannel("A")
-        img.putalpha(smooth(ImageChops.subtract(a, grow(ohad.ear_mask(a), 3)), 45))
+        img.putalpha(smooth(ImageChops.subtract(a, grow(k.ear_mask(a), 3)), 45))
     big = Image.new("RGBA", (Q, Q), (0, 0, 0, 0))
     big.alpha_composite(img, (Z, Z))
     return big

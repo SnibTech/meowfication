@@ -5,10 +5,9 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
 
-import kalyan as k
+import blob as k
 import nando as n
-import ohad
-from kalyan import DARK, O, P, gap_put, grow, layer_p, on_head_canvas, smooth
+from blob import DARK, O, P, gap_put, grow, layer_p, on_head_canvas, smooth
 from nando import EYE_Y, LX, MID, RX
 
 EAR = (150, 92, 48, 255)
@@ -23,7 +22,7 @@ def dog():
     img = on_head_canvas(n.blank_blob(whiskers=False))
     a = img.getchannel("A")
     # No pointy cat ears: keep only the round head.
-    img.putalpha(ImageChops.subtract(a, grow(ohad.ear_mask(a), 3)))
+    img.putalpha(ImageChops.subtract(a, grow(k.ear_mask(a), 3)))
 
     # Brown patch over the right eye, clipped to the head.
     patch = Image.new("L", (P, P), 0)
@@ -68,12 +67,12 @@ def dog():
         ear = Image.new("L", (P, P), 0)
         x = MX + s * 330
         pts = [
-            (x - s * 40, ohad.HY0 + 20),
-            (x + s * 150, ohad.HY0 + 40),
+            (x - s * 40, k.HY0 + 20),
+            (x + s * 150, k.HY0 + 40),
             (x + s * 175, EY + 120),
             (x + s * 110, EY + 190),
             (x + s * 20, EY + 120),
-            (x - s * 70, ohad.HY0 + 130),
+            (x - s * 70, k.HY0 + 130),
         ]
         ImageDraw.Draw(ear).polygon(pts, fill=255)
         gap_put(img, smooth(ear, 30), EAR, gap=16)
