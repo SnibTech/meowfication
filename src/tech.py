@@ -215,21 +215,30 @@ def aws():
     return img
 
 
-def ai():
+def ai_face():
+    """The purple AI meow: sparkle eyes and a smile, no sparkles around it."""
     img = head((60, 20, 110), (120, 60, 190), (150, 95, 230), (215, 180, 255))
     d = ImageDraw.Draw(img)
     for cx in EYES:
         sparkle(d, cx, EY, 85, DARK)
         sparkle(d, cx + 18, EY - 20, 22, WHITE)
     smile(img, mouth=(60, 20, 80, 255))
+    return img
+
+
+def ai(t=None):
+    """The AI meow with gold sparkles; with t in [0, 1) the sparkles twinkle in turn."""
+    img = ai_face()
     gold = (255, 196, 40, 255)
     spark = mask()
     sd = ImageDraw.Draw(spark)
-    for cx, cy, r in (
+    for i, (cx, cy, r) in enumerate((
         (R + 40, EY - 330, 150),
         (R + 150, EY - 70, 85),
         (L - 60, EY - 300, 95),
-    ):
+    )):
+        if t is not None:
+            r *= 0.7 + 0.5 * math.sin(math.pi * ((t + i / 3) % 1)) ** 2
         sparkle(sd, cx, cy, r, 255)
     put(img, spark, gold, gap=14)
     return img
