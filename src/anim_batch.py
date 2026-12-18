@@ -1,4 +1,4 @@
-"""Animated meows: prod-fire, ci-green, ci-red, on-call, bug, birthday, late, the claps, anxious, light and dark mode, overthinking, ai, ai-agent and pizza."""
+"""Animated meows: prod-fire, ci-green, ci-red, on-call, bug, birthday, late, the claps, anxious, light and dark mode, overthinking, ai, ai-agent, pizza and bagel."""
 
 import math
 import subprocess
@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 from ai_anim import ai_agent, ai_animated
 from anxious import anxious
+from bagel import framed as bagel
 from meowlib import S, blank_mask, paint, put
 from modes import dark_mode, light_mode
 from overthinking import overthinking
@@ -272,6 +273,7 @@ ITEMS = {
     "meow-ai-animated": (ai_animated, 12, 10),
     "meow-ai-agent": (ai_agent, 20, 8),
     "meow-pizza-animated": (pizza, 16, 8),
+    "meow-bagel-animated": (bagel, 16, 8),
 }
 
 
