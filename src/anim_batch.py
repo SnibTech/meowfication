@@ -198,6 +198,7 @@ ITEMS = {
     "meow-birthday-animated": (birthday, 16, 10),
     "meow-late-animated": (late, 16, 8),
     "meow-clap": (clap, 12, 12),
+    "meow-clap-faster": (clap, 12, 25),  # 25 fps: GIF delays are whole hundredths, so 4 cs a frame
 }
 
 
@@ -219,6 +220,31 @@ def fit_all(frames, margin=14):
         c.alpha_composite(art, ((S - art.width) // 2, S - margin - art.height))
         out.append(c)
     return out
+
+
+def drop_last_frame(path):
+    """Remove the GIF's final frame.
+
+    The concat list repeats the last file so ffmpeg honours its duration, which also writes it twice;
+    without this the last pose holds twice as long and the loop stutters.
+    """
+    b = path.read_bytes()
+    i = 13 + ((3 << ((b[10] & 7) + 1)) if b[10] & 0x80 else 0)
+    frame_starts, start = [], None
+    while b[i] != 0x3B:
+        if b[i] == 0x21:
+            if b[i + 1] == 0xF9:
+                start = i
+            i += 2
+        else:
+            frame_starts.append(start if start is not None else i)
+            start = None
+            flags = b[i + 9]
+            i += 10 + ((3 << ((flags & 7) + 1)) if flags & 0x80 else 0) + 1
+        while b[i]:
+            i += b[i] + 1
+        i += 1
+    path.write_bytes(b[: frame_starts[-1]] + b"\x3b")
 
 
 def gif(name, frames, fps):
@@ -243,6 +269,7 @@ def gif(name, frames, fps):
                     "-filter_complex",
                     "[0:v]split[a][b];[a]palettegen=reserve_transparent=1:stats_mode=full[p];[b][p]paletteuse=alpha_threshold=128:dither=none",
                     "-fps_mode", "vfr", "-loop", "0", str(out)], check=True)
+    drop_last_frame(out)
     print(name, out.stat().st_size, "bytes", len(runs), "frames")
     return small
 
