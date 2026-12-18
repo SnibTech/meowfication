@@ -21,6 +21,7 @@ from scenes import (
     cross,
     disc,
     flame,
+    grow,
     left_face,
     rot,
     stamp,
@@ -189,6 +190,64 @@ def clap(t):
         put(img, lines, (240, 110, 30, 255), 12)
     return img
 
+def burst(c, r, spikes=10, inner=0.55, turn=0.0):
+    """A jagged comic impact star."""
+    pts = []
+    for i in range(spikes * 2):
+        a = math.pi * i / spikes + turn
+        rr = r if i % 2 == 0 else r * inner
+        pts.append((c[0] + rr * math.cos(a), c[1] + rr * math.sin(a)))
+    m = blank_mask()
+    ImageDraw.Draw(m).polygon(pts, fill=255)
+    return m
+
+
+def squint(img, f):
+    """Swap the round eyes for scrunched > < eyes."""
+    d = ImageDraw.Draw(img)
+    r = 70 * f.k
+    for (x, y), side in zip(f.eyes, (1, -1)):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(250, 190, 32, 255))
+        w = 48 * f.k
+        d.line([(x - side * w, y - w), (x + side * w, y), (x - side * w, y + w)], fill=INK, width=round(26 * f.k), joint="curve")
+
+
+def clap_fast(t):
+    """The clap drawn as comic speed: scrunched eyes, ghost paws, speed lines and an impact star."""
+    img = canvas()
+    p = (2 * t) % 1
+    open_ = abs(math.sin(math.pi * p))
+    f = Face(720, (S - 720) // 2, round(880 - 16 * open_))
+    f.draw(img)
+    squint(img, f)
+
+    def paw(side, o):
+        cx, cy = 512 + side * (92 + 190 * o), 800 - 40 * o
+        m = blank_mask()
+        ImageDraw.Draw(m).ellipse([cx - 95, cy - 135, cx + 95, cy + 135], fill=255)
+        return rot(m, side * (6 + 26 * o), (cx, cy))
+
+    ghosts = (0.35, 0.7)
+    for side in (-1, 1):
+        for g in reversed(ghosts):
+            put(img, paw(side, min(1, open_ + g)), (255, 236, 168, 255), 10)
+        put(img, paw(side, open_), (255, 212, 84, 255), 18)
+        # Speed arcs on the outside of the swing.
+        arcs = blank_mask()
+        d = ImageDraw.Draw(arcs)
+        for k in range(2):
+            r = 430 + k * 40
+            a0, a1 = (165, 205) if side < 0 else (335, 15)
+            d.arc([512 - r, 800 - r, 512 + r, 800 + r], a0, a1, fill=255, width=18)
+        put(img, arcs, (240, 110, 30, 255), 10)
+
+    if open_ < 0.3:
+        star = burst((512, 690), 150, turn=TAU * t)
+        put(img, grow(star, 10), (240, 110, 30, 255), 10)
+        paint(img, star, WHITE)
+    return img
+
+
 ITEMS = {
     "meow-prod-fire-animated": (prod_fire, 12, 12),
     "meow-ci-green-animated": (ci_green, 16, 12),
@@ -199,6 +258,8 @@ ITEMS = {
     "meow-late-animated": (late, 16, 8),
     "meow-clap": (clap, 12, 12),
     "meow-clap-faster": (clap, 12, 25),  # 25 fps: GIF delays are whole hundredths, so 4 cs a frame
+    # 50 fps is 2 cs a frame, the shortest delay browsers honour; anything under 2 cs they slow to 10 cs.
+    "meow-clap-way-faster": (clap_fast, 12, 50),
 }
 
 
@@ -222,29 +283,30 @@ def fit_all(frames, margin=14):
     return out
 
 
-def drop_last_frame(path):
-    """Remove the GIF's final frame.
+def set_delays(path, delays):
+    """Write each frame's delay, in hundredths of a second, into the GIF's graphic control blocks.
 
-    The concat list repeats the last file so ffmpeg honours its duration, which also writes it twice;
-    without this the last pose holds twice as long and the loop stutters.
+    ffmpeg's GIF timing drops or merges frames shorter than 4 cs, so frames go in at a fixed rate and the
+    real delays are set here.
     """
-    b = path.read_bytes()
+    b = bytearray(path.read_bytes())
     i = 13 + ((3 << ((b[10] & 7) + 1)) if b[10] & 0x80 else 0)
-    frame_starts, start = [], None
+    gces = []
     while b[i] != 0x3B:
         if b[i] == 0x21:
             if b[i + 1] == 0xF9:
-                start = i
+                gces.append(i)
             i += 2
         else:
-            frame_starts.append(start if start is not None else i)
-            start = None
             flags = b[i + 9]
             i += 10 + ((3 << ((flags & 7) + 1)) if flags & 0x80 else 0) + 1
         while b[i]:
             i += b[i] + 1
         i += 1
-    path.write_bytes(b[: frame_starts[-1]] + b"\x3b")
+    assert len(gces) == len(delays), (path, len(gces), len(delays))
+    for g, cs in zip(gces, delays):
+        b[g + 4 : g + 6] = cs.to_bytes(2, "little")
+    path.write_bytes(bytes(b))
 
 
 def gif(name, frames, fps):
@@ -257,22 +319,18 @@ def gif(name, frames, fps):
             runs[-1][1] += 1
         else:
             runs.append([im, 1])
-    lines = []
-    for i, (im, n) in enumerate(runs):
-        p = d / f"f{i:02d}.png"
-        im.save(p)
-        lines += [f"file '{p}'", f"duration {n / fps:.4f}"]
-    lines.append(f"file '{d / f'f{len(runs) - 1:02d}.png'}'")
-    (d / "list.txt").write_text("\n".join(lines) + "\n")
+    for i, (im, _) in enumerate(runs):
+        im.save(d / f"f{i:02d}.png")
     out = OUT / f"{name}.gif"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "list.txt"),
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "10", "-i", str(d / "f%02d.png"),
                     "-filter_complex",
                     "[0:v]split[a][b];[a]palettegen=reserve_transparent=1:stats_mode=full[p];[b][p]paletteuse=alpha_threshold=128:dither=none",
-                    "-fps_mode", "vfr", "-loop", "0", str(out)], check=True)
-    drop_last_frame(out)
+                    "-loop", "0", str(out)], check=True)
+    # Round the running total, not each frame, so the loop keeps its length.
+    ends = [round(sum(n for _, n in runs[: i + 1]) * 100 / fps) for i in range(len(runs))]
+    set_delays(out, [e - s for s, e in zip([0, *ends], ends)])
     print(name, out.stat().st_size, "bytes", len(runs), "frames")
     return small
-
 
 sheet_rows = []
 for name in sys.argv[2:] or ITEMS:
