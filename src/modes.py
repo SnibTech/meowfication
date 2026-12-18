@@ -48,20 +48,21 @@ def star(c, r):
     return m
 
 
-def light_mode():
+def light_mode(t=0.0):
+    """t in [0, 1) animates it: the rays turn one step and the sweat drips; t=0 is the still."""
     img = canvas()
     c = sky(img, (140, 200, 250, 255))
     rays = blank_mask()
     d = ImageDraw.Draw(rays)
     for i in range(12):
-        a = math.tau * i / 12
+        a = math.tau * (i + t) / 12
         d.line([(c[0] + 150 * math.cos(a), c[1] + 150 * math.sin(a)), (c[0] + 255 * math.cos(a), c[1] + 255 * math.sin(a))], fill=255, width=34)
     paint(img, rays, (255, 236, 150, 255))
     put(img, disc(c, 125), (255, 214, 60, 255), 14)
     f = left_face(img, fw=640)
     eyes(img, f, "squint")
     # Sweat drop from the glare.
-    x, y = f.fx + 690 * f.k, f.fy + 170 * f.k
+    x, y = f.fx + 690 * f.k, f.fy + 170 * f.k + 80 * t
     drop = blank_mask()
     dd = ImageDraw.Draw(drop)
     dd.ellipse([x - 30, y, x + 30, y + 60], fill=255)
@@ -70,13 +71,16 @@ def light_mode():
     return img
 
 
-def dark_mode():
+def dark_mode(t=None):
+    """With t in [0, 1) the stars twinkle in turn; None is the still."""
     img = canvas()
     c = sky(img, (34, 42, 84, 255))
     moon = disc((c[0] + 20, c[1] - 30), 140)
     cutter = disc((c[0] + 85, c[1] - 85), 125)
     paint(img, ImageChops.subtract(moon, cutter), (250, 226, 140, 255))
-    for p, r in (((560, 160), 34), ((880, 470), 30), ((560, 430), 22), ((900, 220), 20)):
+    for i, (p, r) in enumerate((((560, 160), 34), ((880, 470), 30), ((560, 430), 22), ((900, 220), 20))):
+        if t is not None:
+            r *= 1 + 0.6 * math.sin(math.pi * ((t + i / 4) % 1)) ** 4
         paint(img, star(p, r), WHITE)
     f = left_face(img, fw=640)
     eyes(img, f, "content")

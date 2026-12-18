@@ -1,4 +1,4 @@
-"""Animated meows: prod-fire, ci-green, ci-red, on-call, bug, birthday and late, plus meow-clap."""
+"""Animated meows: prod-fire, ci-green, ci-red, on-call, bug, birthday, late, the claps, anxious, light and dark mode, overthinking."""
 
 import math
 import subprocess
@@ -7,7 +7,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from anxious import anxious
 from meowlib import S, blank_mask, paint, put
+from modes import dark_mode, light_mode
+from overthinking import overthinking
 from scenes import (
     GREEN,
     INK,
@@ -260,6 +263,10 @@ ITEMS = {
     "meow-clap-faster": (clap, 12, 25),  # 25 fps: GIF delays are whole hundredths, so 4 cs a frame
     # 50 fps is 2 cs a frame, the shortest delay browsers honour; anything under 2 cs they slow to 10 cs.
     "meow-clap-way-faster": (clap_fast, 12, 50),
+    "meow-anxious-animated": (anxious, 12, 12),
+    "meow-light-mode-animated": (light_mode, 12, 10),
+    "meow-dark-mode-animated": (dark_mode, 16, 8),
+    "meow-overthinking-animated": (overthinking, 12, 10),
 }
 
 
