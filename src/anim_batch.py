@@ -1,4 +1,4 @@
-"""Animated versions of static scene meows: prod-fire, ci-green, ci-red, on-call, bug, birthday, late."""
+"""Animated meows: prod-fire, ci-green, ci-red, on-call, bug, birthday and late, plus meow-clap."""
 
 import math
 import subprocess
@@ -169,6 +169,26 @@ def late(t):
     return img
 
 
+def clap(t):
+    """Two paws clapping in front of the face, twice a loop, with impact lines on each clap."""
+    img = canvas()
+    p = (2 * t) % 1
+    open_ = abs(math.sin(math.pi * p))
+    centre_face(img, fw=720, bottom=round(880 - 16 * open_))
+    for side in (-1, 1):
+        cx, cy = 512 + side * (92 + 190 * open_), 800 - 40 * open_
+        m = blank_mask()
+        ImageDraw.Draw(m).ellipse([cx - 95, cy - 135, cx + 95, cy + 135], fill=255)
+        put(img, rot(m, side * (6 + 26 * open_), (cx, cy)), (255, 212, 84, 255), 18)
+    if open_ < 0.3:
+        lines = blank_mask()
+        d = ImageDraw.Draw(lines)
+        for a in (-170, -145, -35, -10):
+            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+            d.line([(512 + 215 * ca, 740 + 215 * sa), (512 + 330 * ca, 740 + 330 * sa)], fill=255, width=30)
+        put(img, lines, (240, 110, 30, 255), 12)
+    return img
+
 ITEMS = {
     "meow-prod-fire-animated": (prod_fire, 12, 12),
     "meow-ci-green-animated": (ci_green, 16, 12),
@@ -177,6 +197,7 @@ ITEMS = {
     "meow-bug-animated": (bug, 12, 12),
     "meow-birthday-animated": (birthday, 16, 10),
     "meow-late-animated": (late, 16, 8),
+    "meow-clap": (clap, 12, 12),
 }
 
 
