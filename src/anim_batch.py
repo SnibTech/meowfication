@@ -1,4 +1,4 @@
-"""Animated meows: prod-fire, ci-green, ci-red, on-call, bug, birthday, late, the claps, anxious, light and dark mode, overthinking, ai, ai-agent, pizza, bagel, car, driving and no."""
+"""Animated meows: prod-fire, ci-green, ci-red, on-call, bug, birthday, late, the claps, anxious, light and dark mode, overthinking, ai, ai-agent, pizza, bagel, car, driving, no, fireworks, new-year and 2027."""
 
 import math
 import subprocess
@@ -13,6 +13,7 @@ from bagel import framed as bagel
 from driving import car, driving
 from meowlib import S, blank_mask, paint, put
 from modes import dark_mode, light_mode
+from new_year import fireworks, new_year
 from no import no
 from overthinking import overthinking
 from pizza import framed as pizza
@@ -35,6 +36,7 @@ from scenes import (
     stamp,
 )
 from timing import clock, sweat
+from year import year
 
 OUT = Path(sys.argv[1]).resolve()
 TAU = 2 * math.pi
@@ -279,6 +281,9 @@ ITEMS = {
     "meow-car": (car, 12, 14),
     "meow-driving": (driving, 16, 10),
     "meow-no": (no, 12, 16),
+    "meow-fireworks": (fireworks, 20, 10),
+    "meow-new-year": (new_year, 24, 8),
+    "meow-2027": (year, 16, 12),
 }
 
 
